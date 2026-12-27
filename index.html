@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MODERN ARSENAL — Global Military Hardware & Designation Index</title>
+    <style>
+        /* =========================================
+           1. CORE VARIABLES & RESET
+           ========================================= */
+        :root {
+            --bg-primary: #0b0e14;
+            --bg-secondary: #131822;
+            --bg-tertiary: #1c2333;
+            --accent-cyan: #00f0ff;
+            --accent-amber: #ffb300;
+            --accent-red: #ff4444;
+            --accent-green: #00ff9d;
+            --text-primary: #e0e6ed;
+            --text-secondary: #94a3b8;
+            --border-color: #2a3449;
+            --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            --font-mono: 'Consolas', 'Monaco', 'Courier New', monospace;
+            --shadow-glow: 0 0 15px rgba(0, 240, 255, 0.15);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* =========================================
+           2. LAYOUT & HEADER
+           ========================================= */
+        .app-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            padding-bottom: 120px; /* Space for compare drawer */
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, var(--text-primary), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            font-family: var(--font-mono);
+            letter-spacing: 1px;
+        }
+
+        /* =========================================
+           3. CONTROLS: SEARCH & COMPARE
+           ========================================= */
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 15px 12px 40px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            border-radius: 6px;
+            font-family: var(--font-mono);
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            width: 18px;
+            height: 18px;
+        }
+
+        .compare-toggle {
+            padding: 12px 20px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            color: var(--accent-amber);
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: var(--font-mono);
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .compare-toggle:hover, .compare-toggle.active {
+            background: rgba(255, 179, 0, 0.1);
+            border-color: var(--accent-amber);
+            box-shadow: 0 0 10px rgba(255, 179, 0, 0.2);
+        }
+
+        /* =========================================
+           4. NAVIGATION: TABS & FILTERS
+           ========================================= */
+        .domain-tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--border-color) var(--bg-primary);
+        }
+
+        .domain-tab {
+            padding: 10px 18px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            border-radius: 6px;
+            cursor: pointer;
+            white-space: nowrap;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .domain-tab:hover {
+            color: var(--text-primary);
+            border-color: var(--text-secondary);
+        }
+
+        .domain-tab.active {
+            background: rgba(0, 240, 255, 0.1);
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .sub-filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+            align-items: center;
+        }
+
+        .filter-chip {
+            padding: 6px 14px;
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.2s ease;
+        }
+
+        .filter-chip:hover, .filter-chip.active {
+            background: var(--bg-tertiary);
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+
+        .country-select {
+            margin-left: auto;
+            padding: 6px 12px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            border-radius: 6px;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        /* =========================================
+           5. WEAPON GRID & CARDS
+           ========================================= */
+        .weapon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .weapon-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .weapon-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-cyan);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .card-image {
+            height: 160px;
+            background: var(--bg-tertiary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .weapon-card:hover .card-image img { opacity: 1; }
+
+        .card-category-icon {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 32px;
+            height: 32px;
+            background: rgba(11, 14, 20, 0.8);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-cyan);
+        }
+
+        .card-body { padding: 16px; }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            font-family: var(--font-mono);
+        }
+
+        .card-nickname {
+            font-size: 0.8rem;
+            color: var(--accent-amber);
+            font-style: italic;
+            margin-bottom: 12px;
+        }
+
+        .card-meta {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .badge {
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: var(--font-mono);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-domain { background: rgba(0, 240, 255, 0.1); color: var(--accent-cyan); border: 1px solid rgba(0, 240, 255, 0.3); }
+        .badge-country { background: rgba(255, 179, 0, 0.1); color: var(--accent-amber); border: 1px solid rgba(255, 179, 0, 0.3); }
+        .badge-mech { background: rgba(148, 163, 184, 0.1); color: var(--text-secondary); border: 1px solid var(--border-color); }
+
+        .card-summary {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .compare-checkbox {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 20px;
+            height: 20px;
+            accent-color: var(--accent-amber);
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        /* =========================================
+           6. MODAL / DRAWER
+           ========================================= */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(11, 14, 20, 0.9);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active { display: flex; }
+
+        .modal-content {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            width: 100%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .modal-close:hover { color: var(--accent-red); }
+
+        .modal-header {
+            padding: 30px;
+            border-bottom: 1px solid var(--border-color);
+            background: linear-gradient(180deg, var(--bg-tertiary) 0%, var(--bg-secondary) 100%);
+        }
+
+        .modal-title {
+            font-size: 2rem;
+            font-family: var(--font-mono);
+            color: var(--text-primary);
+            margin-bottom: 5px;
+        }
+
+        .modal-subtitle {
+            color: var(--accent-amber);
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+
+        .codebreaker-box {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .codebreaker-title {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+            font-family: var(--font-mono);
+            letter-spacing: 1px;
+        }
+
+        .codebreaker-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .code-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg-secondary);
+            padding: 6px 12px;
+            border-radius: 6px;
+            border-left: 3px solid var(--accent-cyan);
+        }
+
+        .code-part {
+            font-family: var(--font-mono);
+            font-weight: bold;
+            color: var(--accent-cyan);
+            font-size: 1.1rem;
+        }
+
+        .code-meaning {
+            font-size: 0.85rem;
+            color: var(--text-primary);
+        }
+
+        .modal-body { padding: 30px; }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .spec-item {
+            background: var(--bg-primary);
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+
+        .spec-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            font-family: var(--font-mono);
+            margin-bottom: 4px;
+        }
+
+        .spec-value {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .modal-section-title {
+            font-size: 1rem;
+            text-transform: uppercase;
+            color: var(--accent-cyan);
+            margin-bottom: 10px;
+            font-family: var(--font-mono);
+            letter-spacing: 1px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 5px;
+        }
+
+        .modal-summary {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 25px;
+            font-size: 0.95rem;
+        }
+
+        .lineage-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .lineage-tag {
+            font-size: 0.8rem;
+            padding: 4px 10px;
+            background: var(--bg-tertiary);
+            border-radius: 4px;
+            color: var(--text-secondary);
+            font-family: var(--font-mono);
+        }
+
+        /* =========================================
+           7. COMPARE DRAWER
+           ========================================= */
+        .compare-drawer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--bg-secondary);
+            border-top: 2px solid var(--accent-amber);
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+            z-index: 900;
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.5);
+        }
+
+        .compare-drawer.active { transform: translateY(0); }
+
+        .compare-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .compare-title {
+            font-family: var(--font-mono);
+            color: var(--accent-amber);
+            font-size: 1.1rem;
+        }
+
+        .compare-slots {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+        }
+
+        .compare-slot {
+            flex: 1;
+            min-width: 250px;
+            background: var(--bg-primary);
+            border: 1px dashed var(--border-color);
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            position: relative;
+        }
+
+        .compare-slot.filled {
+            border-style: solid;
+            border-color: var(--accent-cyan);
+        }
+
+        .compare-remove {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: none;
+            border: none;
+            color: var(--accent-red);
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .compare-spec-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.9rem;
+        }
+
+        .compare-spec-row:last-child { border-bottom: none; }
+        .compare-spec-label { color: var(--text-secondary); font-family: var(--font-mono); font-size: 0.8rem; }
+        .compare-spec-val { color: var(--text-primary); font-weight: 600; }
+        .compare-spec-val.better { color: var(--accent-green); }
+        .compare-spec-val.worse { color: var(--accent-red); }
+
+        /* =========================================
+           8. UTILITIES & RESPONSIVE
+           ========================================= */
+        .hidden { display: none !important; }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 1.8rem; }
+            .modal-content { max-height: 95vh; border-radius: 8px; }
+            .modal-header, .modal-body { padding: 20px; }
+            .specs-grid { grid-template-columns: 1fr 1fr; }
+            .compare-slots { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <header>
+        <h1>Modern Arsenal</h1>
+        <div class="subtitle">GLOBAL MILITARY HARDWARE & DESIGNATION INDEX</div>
+    </header>
+
+    <div class="controls">
+        <div class="search-box">
+            <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+            <input type="text" id="searchInput" placeholder="Search designation, nickname, country, or caliber...">
+        </div>
+        <button class="compare-toggle" id="compareToggleBtn" onclick="toggleCompareDrawer()">
+            <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+            Compare (<span id="compareCount">0</span>/2)
+        </button>
+    </div>
+
+    <div class="domain-tabs" id="domainTabs"></div>
+    
+    <div class="sub-filters" id="subFilters">
+        <!-- Dynamically populated -->
+    </div>
+
+    <div class="weapon-grid" id="weaponGrid"></div>
+</div>
+
+<!-- DETAIL MODAL -->
+<div class="modal-overlay" id="detailModal" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+        <div id="modalInner"></div>
+    </div>
+</div>
+
+<!-- COMPARE DRAWER -->
+<div class="compare-drawer" id="compareDrawer">
+    <div class="compare-header">
+        <div class="compare-title">⚖️ SIDE-BY-SIDE TELEMETRY COMPARISON</div>
+        <button class="compare-toggle" onclick="clearCompare()" style="padding: 6px 12px; font-size: 0.8rem;">Clear All</button>
+    </div>
+    <div class="compare-slots" id="compareSlots">
+        <div class="compare-slot" id="slot1"><div style="color: var(--text-secondary); margin-top: 40px;">Select Item 1</div></div>
+        <div class="compare-slot" id="slot2"><div style="color: var(--text-secondary); margin-top: 40px;">Select Item 2</div></div>
+    </div>
+</div>
+
+<script>
+/* =========================================
+   DATA: SEED DATASET (50 Active-Duty Systems)
+   ========================================= */
+const database = [
+    // SMALL ARMS
+    { id: "ak47", name: "AK-47", nickname: "Kalashnikov", country: "Russia", manufacturer: "Kalashnikov Concern", year: 1949, domain: "Small Arms", mechanism: "Long-Stroke Gas Piston", layout: "Conventional", role: "Assault Rifle", codebreaker: [{part:"AK", meaning:"Avtomat Kalashnikova"}, {part:"47", meaning:"Year of design acceptance (1947)"}], specs: {"Caliber":"7.62×39mm", "Effective Range":"350 m", "Rate of Fire":"600 rpm", "Weight":"4.3 kg", "Crew":1}, summary: "The quintessential assault rifle, renowned for extreme reliability, simplicity, and ease of maintenance in harsh conditions. Remains the most widely produced firearm globally.", lineage: ["Predecessor: AK-46", "Variants: AKM, AK-74, AK-103, AK-203"] },
+    { id: "m4a1", name: "M4A1", nickname: "Carbine", country: "USA", manufacturer: "Colt / FN", year: 1994, domain: "Small Arms", mechanism: "Direct Impingement", layout: "Conventional", role: "Carbine / Assault Rifle", codebreaker: [{part:"M", meaning:"Model"}, {part:"4", meaning:"4th design in M16 series"}, {part:"A1", meaning:"Automatic (1st upgrade)"}], specs: {"Caliber":"5.56×45mm NATO", "Effective Range":"500 m", "Rate of Fire":"700-950 rpm", "Weight":"3.4 kg", "Crew":1}, summary: "The standard-issue carbine of the US military, offering a compact, lightweight platform with extensive modularity via the Picatinny rail system.", lineage: ["Predecessor: M16A2", "Variants: Mk 18, M4A1 SOPMOD"] },
+    { id: "hk416", name: "HK416", nickname: "The Elite", country: "Germany", manufacturer: "Heckler & Koch", year: 2004, domain: "Small Arms", mechanism: "Short-Stroke Gas Piston", layout: "Conventional", role: "Assault Rifle / Carbine", codebreaker: [{part:"HK", meaning:"Heckler & Koch"}, {part:"4", meaning:"5.56mm caliber family"}, {part:"16", meaning:"16-inch barrel variant base"}], specs: {"Caliber":"5.56×45mm NATO", "Effective Range":"600 m", "Rate of Fire":"700-900 rpm", "Weight":"3.5 kg", "Crew":1}, summary: "A hybrid design merging the M4's ergonomics with a reliable short-stroke gas piston system, famously used by US Navy SEALs (as the Mk 13).", lineage: ["Predecessor: XM8 / M4", "Variants: HK416 A5, HK417 (7.62mm)"] },
+    { id: "tavor", name: "IWI Tavor X95", nickname: "Micro Tavor", country: "Israel", manufacturer: "Israel Weapon Industries", year: 2009, domain: "Small Arms", mechanism: "Long-Stroke Gas Piston", layout: "Bullpup", role: "Assault Rifle / SMG", codebreaker: [{part:"Tavor", meaning:"Named after Mount Tavor"}, {part:"X95", meaning:"Experimental 1995 project origin"}], specs: {"Caliber":"5.56×45mm / 9×19mm", "Effective Range":"400 m", "Rate of Fire":"750-900 rpm", "Weight":"3.27 kg", "Crew":1}, summary: "Israel's primary bullpup service rifle, offering full-length barrel ballistics in a compact, highly maneuverable package ideal for urban combat and vehicle crews.", lineage: ["Predecessor: TAR-21", "Variants: MTAR-21, X95-SMG"] },
+    { id: "awm", name: "Accuracy International AWM", nickname: "Arctic Warfare", country: "UK", manufacturer: "Accuracy International", year: 1996, domain: "Small Arms", mechanism: "Bolt-Action", layout: "Conventional", role: "Sniper Rifle", codebreaker: [{part:"A", meaning:"Accuracy International"}, {part:"W", meaning:"Warfare (Arctic Warfare series)"}, {part:"M", meaning:"Magnum caliber"}], specs: {"Caliber":".338 Lapua Magnum", "Effective Range":"1,500 m", "Rate of Fire":"Manual", "Weight":"6.9 kg", "Crew":1}, summary: "A premier precision sniper system designed for extreme long-range engagements, famously used to record some of the longest confirmed sniper kills in history.", lineage: ["Predecessor: AW", "Variants: AXMC, AS50"] },
+    { id: "m17", name: "SIG Sauer M17", nickname: "P320", country: "USA", manufacturer: "SIG Sauer", year: 2017, domain: "Small Arms", mechanism: "Short-Recoil Operated", layout: "Conventional", role: "Service Pistol", codebreaker: [{part:"M", meaning:"Model"}, {part:"17", meaning:"Year of adoption (2017)"}], specs: {"Caliber":"9×19mm NATO", "Effective Range":"50 m", "Rate of Fire":"Semi-auto", "Weight":"0.98 kg", "Crew":1}, summary: "The current standard-issue sidearm of the US Armed Forces, featuring a modular striker-fired design with an internal chassis system.", lineage: ["Predecessor: M9 (Beretta)", "Variants: M18 (Compact)"] },
+
+    // ARMOR & VEHICLES
+    { id: "m1a2", name: "M1A2 SEP v3", nickname: "Abrams", country: "USA", manufacturer: "General Dynamics", year: 2017, domain: "Armor & Vehicles", mechanism: "Smoothbore + Manual Load", layout: "Conventional Turret", role: "Main Battle Tank", codebreaker: [{part:"M", meaning:"Model"}, {part:"1", meaning:"1st tank series"}, {part:"A2", meaning:"2nd major variant"}, {part:"SEP v3", meaning:"System Enhancement Package v3"}], specs: {"Main Gun":"120mm M256 Smoothbore", "Max Speed":"67 km/h", "Range":"426 km", "Weight":"66.8 tonnes", "Crew":4}, summary: "The apex of Western armored warfare, featuring advanced depleted uranium armor, networked C4ISR capabilities, and unparalleled battlefield survivability.", lineage: ["Predecessor: M1A1", "Variants: M1A2 SEP v4, M10 Booker (Light)"] },
+    { id: "t90m", name: "T-90M Proryv", nickname: "Breakthrough", country: "Russia", manufacturer: "Uralvagonzavod", year: 2017, domain: "Armor & Vehicles", mechanism: "Smoothbore + Autoloader", layout: "Conventional Turret", role: "Main Battle Tank", codebreaker: [{part:"T", meaning:"Tank"}, {part:"90", meaning:"1990s design series"}, {part:"M", meaning:"Modernizirovanniy (Modernized)"}, {part:"Proryv", meaning:"Breakthrough (NATO reporting name)"}], specs: {"Main Gun":"125mm 2A46M-5 Smoothbore", "Max Speed":"70 km/h", "Range":"550 km", "Weight":"48 tonnes", "Crew":3}, summary: "Russia's most advanced operational MBT, featuring a redesigned turret, Relikt ERA, and an upgraded fire control system for enhanced survivability and accuracy.", lineage: ["Predecessor: T-90A", "Variants: T-90MS (Export)"] },
+    { id: "arjun", name: "Arjun Mk 1A", nickname: "Lord of Chariots", country: "India", manufacturer: "DRDO / HVF Avadi", year: 2011, domain: "Armor & Vehicles", mechanism: "Smoothbore + Manual Load", layout: "Conventional Turret", role: "Main Battle Tank", codebreaker: [{part:"Arjun", meaning:"Named after the Mahabharata archer prince"}, {part:"Mk 1A", meaning:"Mark 1, 1st major upgrade (72 new improvements)"}], specs: {"Main Gun":"120mm Rifled Gun", "Max Speed":"72 km/h", "Range":"450 km", "Weight":"68.5 tonnes", "Crew":4}, summary: "India's indigenous MBT, optimized for high-temperature desert operations, featuring a unique rifled gun capable of firing laser-guided anti-tank missiles.", lineage: ["Predecessor: Arjun Mk 1", "Variants: Arjun Mk 2 (in development)"] },
+    { id: "leopard2a7", name: "Leopard 2A7", nickname: "Leo", country: "Germany", manufacturer: "KMW / Rheinmetall", year: 2010, domain: "Armor & Vehicles", mechanism: "Smoothbore + Manual Load", layout: "Conventional Turret", role: "Main Battle Tank", codebreaker: [{part:"Leopard", meaning:"NATO reporting name tradition"}, {part:"2", meaning:"Second generation"}, {part:"A7", meaning:"7th major upgrade package"}], specs: {"Main Gun":"120mm L/55 Smoothbore", "Max Speed":"72 km/h", "Range":"550 km", "Weight":"67.5 tonnes", "Crew":4}, summary: "The gold standard of European armored design, balancing firepower, mobility, and protection with a highly modular upgrade path for urban and conventional warfare.", lineage: ["Predecessor: Leopard 2A6", "Variants: Leopard 2A8, 2 Revolution"] },
+    { id: "k2", name: "K2 Black Panther", nickname: "Black Panther", country: "South Korea", manufacturer: "Hyundai Rotem", year: 2014, domain: "Armor & Vehicles", mechanism: "Smoothbore + Autoloader", layout: "Conventional Turret", role: "Main Battle Tank", codebreaker: [{part:"K", meaning:"Korea"}, {part:"2", meaning:"2nd generation indigenous MBT"}, {part:"Black Panther", meaning:"Project codename adopted as nickname"}], specs: {"Main Gun":"120mm L/55 Smoothbore", "Max Speed":"70 km/h", "Range":"450 km", "Weight":"55 tonnes", "Crew":3}, summary: "A highly networked, lightweight MBT featuring an advanced active protection system, in-arm suspension for extreme mobility, and a rapid-fire autoloader.", lineage: ["Predecessor: K1A1", "Variants: K2 PIP, PL-01 (Concept)"] },
+    { id: "bmp3", name: "BMP-3", nickname: "Boyevaya Mashina", country: "Russia", manufacturer: "Kurganmashzavod", year: 1987, domain: "Armor & Vehicles", mechanism: "Autocannon / IFV", layout: "Conventional", role: "Infantry Fighting Vehicle", codebreaker: [{part:"B", meaning:"Boyevaya (Combat)"}, {part:"M", meaning:"Mashina (Machine/Vehicle)"}, {part:"P", meaning:"Pekhoty (Infantry)"}, {part:"3", meaning:"3rd generation"}], specs: {"Main Gun":"100mm Gun + 30mm Autocannon", "Max Speed":"70 km/h", "Range":"600 km", "Weight":"18.7 tonnes", "Crew":3}, summary: "Uniquely armed for an IFV, combining a 100mm low-pressure gun (capable of firing ATGMs) with a 30mm autocannon, providing massive fire support for mechanized infantry.", lineage: ["Predecessor: BMP-2", "Variants: BMP-3M, Derivatsiya-PVO"] },
+
+    // ARTILLERY
+    { id: "k9", name: "K9 Vajra / Thunder", nickname: "Thunder", country: "South Korea / India", manufacturer: "Hanwha Aerospace", year: 1999, domain: "Artillery", mechanism: "Self-Propelled Howitzer", layout: "Tracked Chassis", role: "155mm SPH", codebreaker: [{part:"K", meaning:"Korea"}, {part:"9", meaning:"1990s project"}, {part:"Vajra", meaning:"Thunderbolt (Indian variant name)"}], specs: {"Caliber":"152mm / 155mm", "Max Range":"40 km (std) / 56 km (RAP)", "Rate of Fire":"3 rpm (sustained)", "Weight":"47 tonnes", "Crew":5}, summary: "The world's most exported self-propelled howitzer, renowned for its high mobility, automated fire control, and 'shoot-and-scoot' capability.", lineage: ["Predecessor: K55", "Variants: K9A1, K10 ARV"] },
+    { id: "m777", name: "M777 Howitzer", nickname: "Ultralightweight", country: "USA / UK", manufacturer: "BAE Systems", year: 2005, domain: "Artillery", mechanism: "Towed Howitzer", layout: "Towed", role: "155mm Towed Artillery", codebreaker: [{part:"M", meaning:"Model"}, {part:"777", meaning:"Sequential artillery designation (post-M198)"}], specs: {"Caliber":"155mm", "Max Range":"24 km (std) / 30 km (Excalibur)", "Rate of Fire":"5 rpm (burst)", "Weight":"4.2 tonnes", "Crew":5}, summary: "Revolutionary for its extensive use of titanium, making it light enough to be slung under a helicopter, enabling rapid deployment in mountainous or austere terrain.", lineage: ["Predecessor: M198", "Variants: M777ER (Extended Range)"] },
+    { id: "pzh2000", name: "PzH 2000", nickname: "Panzerhaubitze", country: "Germany", manufacturer: "KMW / Rheinmetall", year: 1998, domain: "Artillery", mechanism: "Self-Propelled Howitzer", layout: "Tracked Chassis", role: "155mm SPH", codebreaker: [{part:"PzH", meaning:"Panzerhaubitze (Armored Howitzer)"}, {part:"2000", meaning:"Year of expected service entry"}], specs: {"Caliber":"155mm L/52", "Max Range":"30 km (std) / 40 km (V-LAP)", "Rate of Fire":"10 rpm (burst)", "Weight":"58 tonnes", "Crew":5}, summary: "The benchmark for modern SPHs, featuring a fully automated ammunition handling system allowing unprecedented burst fire rates and MRSI (Multiple Round Simultaneous Impact).", lineage: ["Predecessor: M109G", "Variants: PzH 2000M, DONAR"] },
+    { id: "himars", name: "M142 HIMARS", nickname: "High Mobility", country: "USA", manufacturer: "Lockheed Martin", year: 2002, domain: "Artillery", mechanism: "Multiple Launch Rocket System (MLRS)", layout: "Wheeled Chassis", role: "Light MLRS", codebreaker: [{part:"M", meaning:"Model"}, {part:"142", meaning:"Sequential designation"}, {part:"HIMARS", meaning:"High Mobility Artillery Rocket System"}], specs: {"Caliber":"6×227mm GMLRS or 1×ATACMS", "Max Range":"70 km (GMLRS) / 300 km (ATACMS)", "Rate of Fire":"6 rockets in <60 sec", "Weight":"10.9 tonnes", "Crew":3}, summary: "A wheeled, highly mobile rocket artillery system that delivers strategic precision fires. Its C-130 transportability makes it the ultimate expeditionary fires platform.", lineage: ["Predecessor: M270 MLRS", "Variants: HIMARS with PrSM (future)"] },
+    { id: "pinaka", name: "Pinaka MBRL", nickname: "Shiva's Weapon", country: "India", manufacturer: "DRDO", year: 2000, domain: "Artillery", mechanism: "Multiple Launch Rocket System (MLRS)", layout: "Trucked Chassis", role: "Multi-Barrel Rocket Launcher", codebreaker: [{part:"Pinaka", meaning:"The bow of the Hindu deity Shiva"}, {part:"MBRL", meaning:"Multi-Barrel Rocket Launcher"}], specs: {"Caliber":"214mm", "Max Range":"40 km (Mk I) / 75 km (Mk II)", "Rate of Fire":"12 rockets in 44 sec", "Weight":"10 tonnes", "Crew":3}, summary: "India's indigenous area-denial rocket system, designed to saturate targets with high-explosive warheads, featuring rapid reload capabilities and improved GPS guidance in newer variants.", lineage: ["Predecessor: BM-21 Grad (Soviet)", "Variants: Pinaka Mk-II, Guided Pinaka"] },
+    { id: "smerch", name: "BM-30 Smerch", nickname: "Tornado", country: "Russia", manufacturer: "Splav", year: 1989, domain: "Artillery", mechanism: "Multiple Launch Rocket System (MLRS)", layout: "Trucked Chassis", role: "Heavy MLRS", codebreaker: [{part:"BM", meaning:"Boyevaya Mashina (Combat Vehicle)"}, {part:"30", meaning:"300mm caliber"}, {part:"Smerch", meaning:"Tornado / Whirlwind (NATO: Tornado)"}], specs: {"Caliber":"300mm", "Max Range":"90 km", "Rate of Fire":"12 rockets in 38 sec", "Weight":"43.7 tonnes", "Crew":3}, summary: "A devastating heavy rocket artillery system capable of deploying cluster munitions, thermobaric, or anti-tank mines over a massive area, serving as a strategic battlefield asset.", lineage: ["Predecessor: BM-27 Uragan", "Variants: Tornado-S (Modernized)"] },
+
+    // COMBAT AIRCRAFT
+    { id: "f35a", name: "F-35A Lightning II", nickname: "Joint Strike Fighter", country: "USA", manufacturer: "Lockheed Martin", year: 2015, domain: "Combat Aircraft", mechanism: "Afterburning Turbofan (Single-Engine)", layout: "Conventional Stealth", role: "5th-Gen Multirole Fighter", codebreaker: [{part:"F", meaning:"Fighter"}, {part:"35", meaning:"Sequential fighter designation"}, {part:"A", meaning:"Conventional Takeoff and Landing (CTOL) variant"}], specs: {"Max Speed":"Mach 1.6", "Combat Radius":"1,239 km", "Engine":"Pratt & Whitney F135", "Thrust":"43,000 lbf", "Crew":1}, summary: "The world's most advanced multirole stealth fighter, acting as a flying sensor node that fuses data from radar, EO/IR, and EW systems to dominate the battlespace.", lineage: ["Predecessor: F-16 / F/A-18", "Variants: F-35B (STOVL), F-35C (Carrier)"] },
+    { id: "su30mki", name: "Su-30MKI", nickname: "Flanker-H", country: "Russia / India", manufacturer: "HAL / Sukhoi", year: 2002, domain: "Combat Aircraft", mechanism: "Afterburning Turbofan (Twin-Engine)", layout: "Canard-Delta", role: "Air Superiority / Multirole", codebreaker: [{part:"Su", meaning:"Sukhoi (Design Bureau)"}, {part:"30", meaning:"Original airframe series"}, {part:"M", meaning:"Modernizirovanniy (Modernized)"}, {part:"K", meaning:"Kommercheskiy (Export)"}, {part:"I", meaning:"Indiyskiy (Indian-specific)"}], specs: {"Max Speed":"Mach 2.0", "Combat Radius":"1,500 km", "Engine":"2 × Saturn AL-31FP", "Thrust":"2 × 27,500 lbf", "Crew":2}, summary: "The backbone of the Indian Air Force, uniquely featuring thrust-vectoring nozzles and a canard-delta layout for supermaneuverability, paired with an AESA radar and BrahMos integration.", lineage: ["Predecessor: Su-27 / Su-30MK", "Variants: Su-30MKM (Malaysia), Su-30SM (Russia)"] },
+    { id: "rafale", name: "Dassault Rafale", nickname: "Wind Gust", country: "France", manufacturer: "Dassault Aviation", year: 2001, domain: "Combat Aircraft", mechanism: "Afterburning Turbofan (Twin-Engine)", layout: "Delta Wing", role: "Omnirole Fighter", codebreaker: [{part:"Rafale", meaning:"Gust of wind / Burst of fire (French)"}, {part:"None", meaning:"Dassault uses names, not alpha-numeric codes"}], specs: {"Max Speed":"Mach 1.8", "Combat Radius":"1,852 km", "Engine":"2 × Snecma M88-2", "Thrust":"2 × 17,000 lbf", "Crew":1}, summary: "A true 'omnirole' fighter capable of air supremacy, interdiction, reconnaissance, and nuclear deterrence in a single sortie, renowned for its SPECTRA EW suite and carrier compatibility.", lineage: ["Predecessor: Mirage 2000", "Variants: Rafale B (Two-seat), Rafale M (Marine)"] },
+    { id: "tejas", name: "HAL Tejas Mk1A", nickname: "Radiant", country: "India", manufacturer: "HAL", year: 2024, domain: "Combat Aircraft", mechanism: "Afterburning Turbofan (Single-Engine)", layout: "Tailless Delta", role: "Light Combat Aircraft", codebreaker: [{part:"Tejas", meaning:"Radiance / Splendor (Sanskrit)"}, {part:"Mk1A", meaning:"Mark 1, 1st major upgrade (AESA, EW)"}], specs: {"Max Speed":"Mach 1.8", "Combat Radius":"500 km", "Engine":"GE F404-GE-IN20", "Thrust":"19,000 lbf", "Crew":1}, summary: "India's indigenous lightweight, tailless delta-wing fighter, designed for high agility and low radar cross-section, now featuring an AESA radar and advanced self-protection systems.", lineage: ["Predecessor: Tejas Mk1", "Variants: Tejas Mk2 (in development), Twin-Engine DECAF"] },
+    { id: "j20", name: "Chengdu J-20", nickname: "Mighty Dragon", country: "China", manufacturer: "Chengdu Aerospace", year: 2017, domain: "Combat Aircraft", mechanism: "Afterburning Turbofan (Twin-Engine)", layout: "Canard-Delta Stealth", role: "5th-Gen Stealth Fighter", codebreaker: [{part:"J", meaning:"Jian (Fighter)"}, {part:"20", meaning:"20th century series / 2000s project"}], specs: {"Max Speed":"Mach 2.0", "Combat Radius":"2,000 km", "Engine":"2 × WS-10C / WS-15", "Thrust":"2 × 32,000 lbf", "Crew":1}, summary: "China's premier stealth air superiority fighter, featuring a unique canard-delta layout optimized for high-speed interception and long-range strikes in the Pacific theater.", lineage: ["Predecessor: J-10 / J-11", "Variants: J-20S (Two-seat)"] },
+    { id: "typhoon", name: "Eurofighter Typhoon", nickname: "Typhoon", country: "Europe (UK/DE/IT/ES)", manufacturer: "Eurofighter GmbH", year: 2003, domain: "Combat Aircraft", mechanism: "Afterburning Turbofan (Twin-Engine)", layout: "Delta-Canard", role: "Multirole Fighter", codebreaker: [{part:"Eurofighter", meaning:"Consortium of European nations"}, {part:"Typhoon", meaning:"NATO reporting name adopted as official"}], specs: {"Max Speed":"Mach 2.0", "Combat Radius":"1,389 km", "Engine":"2 × Eurojet EJ200", "Thrust":"2 × 20,000 lbf", "Crew":1}, summary: "A highly agile, delta-canard fighter designed originally for air superiority, now evolved into a potent multirole platform with advanced AESA radar and Storm Shadow integration.", lineage: ["Predecessor: EAP / Tornado", "Variants: Tranche 1/2/3/4"] },
+
+    // HELICOPTERS
+    { id: "ah64e", name: "AH-64E Apache", nickname: "Guardian", country: "USA", manufacturer: "Boeing", year: 2011, domain: "Helicopters", mechanism: "Twin-Turboshaft (Conventional)", layout: "Tandem Rotor", role: "Attack Helicopter", codebreaker: [{part:"A", meaning:"Attack"}, {part:"H", meaning:"Helicopter"}, {part:"64", meaning:"Sequential designation"}, {part:"E", meaning:"5th major variant (Guardian)"}], specs: {"Max Speed":"293 km/h", "Range":"476 km", "Engine":"2 × GE T700-GE-701D", "Armament":"30mm M230 Chain Gun, Hellfire", "Crew":2}, summary: "The world's most formidable attack helicopter, featuring the Longbow fire-control radar, allowing it to detect, classify, and prioritize targets in all weather conditions.", lineage: ["Predecessor: AH-64D Longbow", "Variants: AH-64E v6"] },
+    { id: "ka52", name: "Ka-52 Alligator", nickname: "Hokum B", country: "Russia", manufacturer: "Kamov", year: 1997, domain: "Helicopters", mechanism: "Coaxial Rotor Turboshaft", layout: "Coaxial Rotor", role: "Attack / Recon Helicopter", codebreaker: [{part:"Ka", meaning:"Kamov (Design Bureau)"}, {part:"52", meaning:"Sequential designation"}, {part:"Alligator", meaning:"NATO reporting name"}], specs: {"Max Speed":"315 km/h", "Range":"460 km", "Engine":"2 × Klimov VK-2500", "Armament":"30mm 2A42, Ataka/Vikhr missiles", "Crew":2}, summary: "A unique coaxial-rotor attack helicopter offering exceptional agility and a compact footprint, featuring side-by-side seating for enhanced crew coordination and ejection seats.", lineage: ["Predecessor: Ka-50 Black Shark", "Variants: Ka-52M (Upgraded avionics)"] },
+    { id: "prachand", name: "HAL Prachand (LCH)", nickname: "Light Combat Helicopter", country: "India", manufacturer: "HAL", year: 2022, domain: "Helicopters", mechanism: "Twin-Turboshaft (Conventional)", layout: "Tandem Rotor", role: "Light Attack Helicopter", codebreaker: [{part:"Prachand", meaning:"Fierce / Powerful (Sanskrit)"}, {part:"LCH", meaning:"Light Combat Helicopter"}], specs: {"Max Speed":"270 km/h", "Range":"500 km", "Engine":"2 × HAL Shakti", "Armament":"20mm Turret, Mistral, HELINA", "Crew":2}, summary: "The world's only attack helicopter certified to operate at extreme high altitudes (up to 16,000 ft), specifically designed for mountain warfare along the Himalayan border.", lineage: ["Predecessor: HAL Dhruv (Derivative)", "Variants: LCH Limited Series Production"] },
+    { id: "uh60m", name: "UH-60M Black Hawk", nickname: "Black Hawk", country: "USA", manufacturer: "Sikorsky / Lockheed Martin", year: 2007, domain: "Helicopters", mechanism: "Twin-Turboshaft (Conventional)", layout: "Conventional Rotor", role: "Utility / Assault Helicopter", codebreaker: [{part:"U", meaning:"Utility"}, {part:"H", meaning:"Helicopter"}, {part:"60", meaning:"Sequential designation"}, {part:"M", meaning:"Modernized variant"}], specs: {"Max Speed":"295 km/h", "Range":"590 km", "Engine":"2 × GE T700-GE-701D", "Armament":"M240H / M134 Minigun", "Crew":2}, summary: "The definitive medium-lift utility helicopter, providing unmatched versatility in troop transport, medevac, and special operations support with a highly survivable airframe.", lineage: ["Predecessor: UH-60A/L", "Variants: MH-60M (Special Ops), HH-60W"] },
+    { id: "mi17v5", name: "Mi-17V-5", nickname: "Hip", country: "Russia", manufacturer: "Kazan Helicopters", year: 1988, domain: "Helicopters", mechanism: "Twin-Turboshaft (Conventional)", layout: "Conventional Rotor", role: "Medium Transport Helicopter", codebreaker: [{part:"Mi", meaning:"Mil (Design Bureau)"}, {part:"17", meaning:"Export version of Mi-8"}, {part:"V-5", meaning:"5th major modernization variant"}], specs: {"Max Speed":"250 km/h", "Range":"560 km", "Engine":"2 × Klimov TV3-117VM", "Armament":"Unguided rockets / Machine guns", "Crew":3}, summary: "The workhorse of global military aviation, offering rugged reliability, heavy lift capacity, and the ability to operate from unprepared fields in extreme climates.", lineage: ["Predecessor: Mi-8MT", "Variants: Mi-171Sh (Armed variant)"] },
+
+    // DRONES & UAVs
+    { id: "mq9b", name: "MQ-9B SkyGuardian", nickname: "Reaper", country: "USA", manufacturer: "General Atomics", year: 2016, domain: "Drones & UAVs", mechanism: "Turboprop MALE/HALE", layout: "Conventional Fixed-Wing", role: "MALE UCAV", codebreaker: [{part:"M", meaning:"Multi-role"}, {part:"Q", meaning:"Drone / Unmanned"}, {part:"9", meaning:"Sequential designation"}, {part:"B", meaning:"Variant B (SkyGuardian)"}], specs: {"Max Speed":"389 km/h", "Endurance":"40+ hours", "Ceiling":"15,240 m", "Payload":"2,000 kg (Hellfire, SDBs)", "Crew":0}, summary: "A highly autonomous, certifiable medium-altitude long-endurance UAS featuring advanced detect-and-avoid systems, allowing it to operate safely in civilian airspace.", lineage: ["Predecessor: MQ-9A Reaper", "Variants: SeaGuardian (Maritime)"] },
+    { id: "tb2", name: "Bayraktar TB2", nickname: "Standard", country: "Turkey", manufacturer: "Baykar", year: 2014, domain: "Drones & UAVs", mechanism: "Turboprop MALE/HALE", layout: "Conventional Fixed-Wing", role: "Tactical UCAV", codebreaker: [{part:"Bayraktar", meaning:"Standard-bearer (Turkish)"}, {part:"T", meaning:"Tactical"}, {part:"B", meaning:"Baykar"}, {part:"2", meaning:"Second generation"}], specs: {"Max Speed":"220 km/h", "Endurance":"27 hours", "Ceiling":"8,200 m", "Payload":"150 kg (MAM-L/MAM-C)", "Crew":0}, summary: "A battle-proven, cost-effective tactical drone that has redefined modern asymmetric warfare, providing precise loitering strike capability and real-time ISR.", lineage: ["Predecessor: Bayraktar TB1", "Variants: Bayraktar Akıncı (Heavy)"] },
+    { id: "heron", name: "IAI Heron TP", nickname: "Eitan", country: "Israel", manufacturer: "Israel Aerospace Industries", year: 2010, domain: "Drones & UAVs", mechanism: "Turboprop MALE/HALE", layout: "Conventional Fixed-Wing", role: "HALE UAV", codebreaker: [{part:"Heron", meaning:"Bird of prey (NATO name)"}, {part:"TP", meaning:"TurboProp"}, {part:"Eitan", meaning:"Firm / Steadfast (Hebrew)"}], specs: {"Max Speed":"370 km/h", "Endurance":"36 hours", "Ceiling":"13,700 m", "Payload":"1,000 kg", "Crew":0}, summary: "Israel's premier high-altitude, long-endurance strategic UAV, designed for persistent wide-area surveillance and precision strike with advanced SATCOM capabilities.", lineage: ["Predecessor: Heron 1", "Variants: Eitan M (Multi-domain)"] },
+    { id: "shahed136", name: "Shahed-136", nickname: "Geran-2", country: "Iran / Russia", manufacturer: "HESA", year: 2020, domain: "Drones & UAVs", mechanism: "Piston/Electric Loitering Munition", layout: "Tailless Delta", role: "Loitering Munition / Kamikaze Drone", codebreaker: [{part:"Shahed", meaning:"Witness (Persian)"}, {part:"136", meaning:"Sequential project number"}, {part:"Geran-2", meaning:"Geranium-2 (Russian designation)"}], specs: {"Max Speed":"185 km/h", "Range":"2,500 km", "Ceiling":"4,000 m", "Payload":"40-50 kg HE warhead", "Crew":0}, summary: "A low-cost, attritable loitering munition designed for saturation attacks on strategic infrastructure, utilizing commercial GPS and a simple piston engine for extreme affordability.", lineage: ["Predecessor: Shahed-131", "Variants: Shahed-136 (Improved guidance)"] },
+    { id: "rq4", name: "RQ-4 Global Hawk", nickname: "Global Hawk", country: "USA", manufacturer: "Northrop Grumman", year: 2001, domain: "Drones & UAVs", mechanism: "Turbofan Stealth UCAV", layout: "High-Aspect Ratio Wing", role: "HASE (High-Altitude) ISR", codebreaker: [{part:"R", meaning:"Reconnaissance"}, {part:"Q", meaning:"Drone / Unmanned"}, {part:"4", meaning:"Sequential designation"}], specs: {"Max Speed":"575 km/h", "Endurance":"34 hours", "Ceiling":"18,000 m", "Payload":"1,360 kg (Sensors)", "Crew":0}, summary: "The premier strategic surveillance UAV, providing persistent, high-resolution radar and electro-optical intelligence over vast areas, acting as a space-based asset alternative.", lineage: ["Predecessor: RQ-3 DarkStar", "Variants: RQ-4B, MQ-4C Triton"] },
+
+    // NAVAL SHIPS
+    { id: "cvn78", name: "USS Gerald R. Ford", nickname: "CVN-78", country: "USA", manufacturer: "Huntington Ingalls", year: 2017, domain: "Naval Ships", mechanism: "Nuclear Propulsion", layout: "Supercarrier", role: "Nuclear-Powered Aircraft Carrier", codebreaker: [{part:"C", meaning:"Carrier"}, {part:"V", meaning:"Heavier-than-air aircraft"}, {part:"N", meaning:"Nuclear-powered"}, {part:"78", meaning:"Hull number"}], specs: {"Displacement":"100,000 tonnes", "Max Speed":"30+ knots", "Range":"Unlimited", "Armament":"70+ Aircraft, SeaRAM, NSSMS", "Crew":4500}, summary: "The most advanced warship ever built, featuring Electromagnetic Aircraft Launch System (EMALS), Advanced Arresting Gear (AAG), and a 33% higher sortie generation rate than Nimitz-class.", lineage: ["Predecessor: Nimitz-class (CVN-68)", "Variants: USS John F. Kennedy (CVN-79)"] },
+    { id: "insvikrant", name: "INS Vikrant", nickname: "IAC-1", country: "India", manufacturer: "Cochin Shipyard", year: 2022, domain: "Naval Ships", mechanism: "Gas Turbine (COGAG)", layout: "STOBAR Carrier", role: "Indigenous Aircraft Carrier", codebreaker: [{part:"INS", meaning:"Indian Naval Ship"}, {part:"Vikrant", meaning:"Courageous (Sanskrit)"}, {part:"IAC-1", meaning:"Indigenous Aircraft Carrier 1"}], specs: {"Displacement":"45,000 tonnes", "Max Speed":"28 knots", "Range":"7,500 nmi", "Armament":"30+ Aircraft, Barak-8, AK-630", "Crew":1600}, summary: "India's first indigenously designed and built aircraft carrier, featuring a STOBAR configuration with a ski-jump, designed to project power across the Indian Ocean Region.", lineage: ["Predecessor: INS Viraat (Ex-Hermes)", "Variants: None (First of class)"] },
+    { id: "arleighburke", name: "Arleigh Burke-class", nickname: "Aegis Destroyer", country: "USA", manufacturer: "Bath Iron Works / Ingalls", year: 1991, domain: "Naval Ships", mechanism: "Gas Turbine (COGAG)", layout: "Guided Missile Destroyer", role: "Multi-Mission Destroyer", codebreaker: [{part:"DDG", meaning:"Guided Missile Destroyer"}, {part:"51", meaning:"Lead ship hull number (Arleigh Burke)"}], specs: {"Displacement":"9,800 tonnes", "Max Speed":"30+ knots", "Range":"4,400 nmi", "Armament":"96 VLS cells, 5-inch gun, CIWS", "Crew":300}, summary: "The backbone of the US Navy surface fleet, integrating the Aegis Combat System for unparalleled air defense, anti-submarine warfare, and land-attack capabilities.", lineage: ["Predecessor: Spruance-class", "Variants: Flight I, II, IIA, III (AN/SPY-6)"] },
+    { id: "visakhapatnam", name: "Visakhapatnam-class", nickname: "Project 15B", country: "India", manufacturer: "Mazagon Dock", year: 2021, domain: "Naval Ships", mechanism: "Gas Turbine (COGAG)", layout: "Guided Missile Destroyer", role: "Stealth Guided Missile Destroyer", codebreaker: [{part:"D", meaning:"Destroyer"}, {part:"66", meaning:"Lead ship hull number (INS Visakhapatnam)"}, {part:"Proj 15B", meaning:"Follow-on to Kolkata-class (P15A)"}], specs: {"Displacement":"7,400 tonnes", "Max Speed":"30+ knots", "Range":"4,000 nmi", "Armament":"BrahMos, Barak-8, 76mm gun", "Crew":300}, summary: "India's most advanced stealth destroyers, featuring reduced radar cross-section, integrated platform management, and potent anti-ship and area air-defense capabilities.", lineage: ["Predecessor: Kolkata-class (P15A)", "Variants: INS Surat, INS Mormugao"] },
+    { id: "type055", name: "Type 055", nickname: "Renhai-class", country: "China", manufacturer: "Jiangnan Shipyard", year: 2020, domain: "Naval Ships", mechanism: "Gas Turbine (COGAG)", layout: "Guided Missile Cruiser/Destroyer", role: "Large Guided Missile Cruiser", codebreaker: [{part:"Type", meaning:"Chinese naval designation"}, {part:"055", meaning:"Project number"}, {part:"Renhai", meaning:"NATO reporting name"}], specs: {"Displacement":"12,000 tonnes", "Max Speed":"30 knots", "Range":"5,000 nmi", "Armament":"112 VLS cells, YJ-21 Hypersonic", "Crew":300}, summary: "China's premier surface combatant, classified as a cruiser by the US DoD, featuring a massive VLS capacity, advanced dual-band radar, and hypersonic anti-ship missile capability.", lineage: ["Predecessor: Type 052D", "Variants: Type 055A (Upgraded radar)"] },
+
+    // SUBMARINES
+    { id: "virginia", name: "Virginia-class", nickname: "SSN-774", country: "USA", manufacturer: "GD Electric Boat / HII", year: 2004, domain: "Submarines", mechanism: "Nuclear-Powered (SSBN/SSN)", layout: "Nuclear Attack Submarine", role: "Fast Attack Submarine (SSN)", codebreaker: [{part:"SS", meaning:"Submersible Ship"}, {part:"N", meaning:"Nuclear-powered"}, {part:"774", meaning:"Lead ship hull number"}], specs: {"Displacement":"7,900 tonnes", "Max Speed":"25+ knots (submerged)", "Range":"Unlimited", "Armament":"VLS (Tomahawk), 4x 21-inch TT", "Crew":135}, summary: "The US Navy's premier multi-mission nuclear attack submarine, optimized for littoral and deep-ocean operations, featuring a Virginia Payload Module (VPM) for increased strike capacity.", lineage: ["Predecessor: Los Angeles-class", "Variants: Block I, II, III, IV, V (VPM)"] },
+    { id: "arihant", name: "INS Arihant", nickname: "S2", country: "India", manufacturer: "DRDO / Ship Building Centre", year: 2016, domain: "Submarines", mechanism: "Nuclear-Powered (SSBN/SSN)", layout: "Ballistic Missile Submarine", role: "Nuclear-Powered Ballistic Missile Submarine (SSBN)", codebreaker: [{part:"Arihant", meaning:"Destroyer of Enemies (Sanskrit)"}, {part:"S2", meaning:"Ship, 2nd generation (indigenous)"}], specs: {"Displacement":"6,000 tonnes", "Max Speed":"15 knots (submerged)", "Range":"Unlimited", "Armament":"4x K-15 / 12x K-4 SLBM", "Crew":95}, summary: "India's first indigenous nuclear-powered ballistic missile submarine, completing the country's nuclear triad and providing a credible second-strike capability.", lineage: ["Predecessor: INS Chakra (Leased)", "Variants: INS Arighaat, S4*"] },
+    { id: "borei", name: "Borei-class", nickname: "Dolgorukiy", country: "Russia", manufacturer: "Sevmash", year: 2013, domain: "Submarines", mechanism: "Nuclear-Powered (SSBN/SSN)", layout: "Ballistic Missile Submarine", role: "Strategic Nuclear Submarine (SSBN)", codebreaker: [{part:"Borei", meaning:"Boreas (Greek god of north wind)"}, {part:"Project 955", meaning:"Internal Russian project number"}], specs: {"Displacement":"24,000 tonnes", "Max Speed":"29 knots (submerged)", "Range":"Unlimited", "Armament":"16x RSM-56 Bulava SLBM", "Crew":107}, summary: "Russia's most modern strategic deterrent, featuring advanced quieting technologies, a pump-jet propulsor, and the capability to carry 16 Bulava intercontinental ballistic missiles.", lineage: ["Predecessor: Delta IV / Typhoon", "Variants: Borei-A (Project 955A)"] },
+    { id: "kalvari", name: "Kalvari-class", nickname: "Scorpène", country: "India / France", manufacturer: "Mazagon Dock / Naval Group", year: 2017, domain: "Submarines", mechanism: "Diesel-Electric + AIP (SSK)", layout: "Conventional Attack Submarine", role: "Diesel-Electric Attack Submarine (SSK)", codebreaker: [{part:"Kalvari", meaning:"Sea Tiger / Tiger Shark (Marathi)"}, {part:"Scorpène", meaning:"French design class name"}], specs: {"Displacement":"1,750 tonnes", "Max Speed":"20 knots (submerged)", "Range":"12,000 nmi (snorkel)", "Armament":"6x 533mm TT (Exocet / Black Shark)", "Crew":31}, summary: "A highly stealthy, conventionally powered attack submarine designed for anti-ship and anti-submarine warfare in shallow coastal waters, forming the backbone of India's submarine fleet.", lineage: ["Predecessor: Sindhughosh-class (Kilo)", "Variants: Project 75I (Future)"] },
+    { id: "type212a", name: "Type 212A", nickname: "U-Boot", country: "Germany / Italy", manufacturer: "TKMS / Fincantieri", year: 2005, domain: "Submarines", mechanism: "Diesel-Electric + AIP (SSK)", layout: "Conventional Attack Submarine", role: "Advanced SSK with AIP", codebreaker: [{part:"Type", meaning:"German naval designation"}, {part:"212", meaning:"Project number"}, {part:"A", meaning:"First variant (Italy uses Type 212N)"}], specs: {"Displacement":"1,830 tonnes", "Max Speed":"20 knots (submerged)", "Range":"8,000 nmi (snorkel)", "Armament":"6x 533mm TT (DM2A4, IDAS)", "Crew":27}, summary: "The world's first operational submarine to feature a Proton Exchange Membrane (PEM) fuel cell AIP system, granting it weeks of submerged endurance with near-silent acoustic signature.", lineage: ["Predecessor: Type 209 / Type 206", "Variants: Type 212CD (Common Design)"] },
+
+    // MISSILES & AIR DEFENSE
+    { id: "brahmos", name: "BrahMos", nickname: "BrahMos", country: "India / Russia", manufacturer: "BrahMos Aerospace", year: 2006, domain: "Missiles & Air Defense", mechanism: "Solid-Fuel Rocket + Ramjet", layout: "Two-Stage Cruise Missile", role: "Supersonic Cruise Missile", codebreaker: [{part:"Brah", meaning:"Brahmaputra River (India)"}, {part:"Mos", meaning:"Moskva River (Russia)"}], specs: {"Max Speed":"Mach 2.8 - 3.0", "Range":"290 km (std) / 450+ km (ER)", "Warhead":"300 kg Penetrator / HE", "Guidance":"INS + Active Radar Homing", "Crew":0}, summary: "The world's fastest operational anti-ship cruise missile, combining a solid-fuel booster with a liquid-fuel ramjet sustainer to deliver devastating kinetic and explosive impact.", lineage: ["Predecessor: P-800 Oniks", "Variants: BrahMos-NG, Hypersonic (in dev)"] },
+    { id: "s400", name: "S-400 Triumf", nickname: "SA-21 Growler", country: "Russia", manufacturer: "Almaz-Antey", year: 2007, domain: "Missiles & Air Defense", mechanism: "Solid-Fuel Rocket", layout: "Mobile Surface-to-Air", role: "Long-Range Air Defense System", codebreaker: [{part:"S", meaning:"Sistema (System)"}, {part:"400", meaning:"Sequential designation (after S-300)"}, {part:"Triumf", meaning:"Triumph (NATO: SA-21 Growler)"}], specs: {"Max Speed":"Mach 14 (Interceptor)", "Max Range":"400 km (40N6 missile)", "Ceiling":"30 km", "Targets":"Aircraft, UAVs, Cruise/Ballistic Missiles", "Crew":3}, summary: "A highly mobile, layered air defense system capable of engaging a wide spectrum of aerial threats, from stealth aircraft to tactical ballistic missiles, using multiple radar bands.", lineage: ["Predecessor: S-300PMU-2", "Variants: S-500 Prometey (Next Gen)"] },
+    { id: "patriot", name: "MIM-104 Patriot", nickname: "Patriot", country: "USA", manufacturer: "Raytheon / RTX", year: 1984, domain: "Missiles & Air Defense", mechanism: "Solid-Fuel Rocket", layout: "Mobile Surface-to-Air", role: "Medium/Long-Range Air Defense", codebreaker: [{part:"M", meaning:"Mobile"}, {part:"I", meaning:"Interceptor"}, {part:"M", meaning:"Missile"}, {part:"104", meaning:"Sequential designation"}], specs: {"Max Speed":"Mach 4.1", "Max Range":"160 km (PAC-3 MSE)", "Ceiling":"24 km", "Targets":"Aircraft, Cruise Missiles, SRBMs", "Crew":3}, summary: "The cornerstone of Western theater air and missile defense, continuously upgraded from its original anti-aircraft role to become a highly capable tactical ballistic missile interceptor (PAC-3).", lineage: ["Predecessor: MIM-14 Nike Hercules", "Variants: PAC-2 GEM-T, PAC-3 MSE"] },
+    { id: "irondome", name: "Iron Dome", nickname: "Kippat Barzel", country: "Israel", manufacturer: "Rafael / Elta", year: 2011, domain: "Missiles & Air Defense", mechanism: "Solid-Fuel Rocket", layout: "Mobile Surface-to-Air", role: "C-RAM (Counter Rocket, Artillery, Mortar)", codebreaker: [{part:"Iron", meaning:"Defensive shield metaphor"}, {part:"Dome", meaning:"Protective canopy"}, {part:"Kippat Barzel", meaning:"Iron Dome (Hebrew)"}], specs: {"Max Speed":"Mach 2.5", "Max Range":"4 - 70 km", "Ceiling":"10 km", "Targets":"Rockets, Artillery, Mortars, UAVs", "Crew":3}, summary: "A revolutionary, battle-proven tactical air defense system that calculates the trajectory of incoming threats in real-time and only intercepts those projected to hit populated areas, maximizing cost-efficiency.", lineage: ["Predecessor: None (First of class)", "Variants: Iron Dome 360, Maritime Dome"] },
+    { id: "akash", name: "Akash-NG", nickname: "New Generation", country: "India", manufacturer: "DRDO", year: 2021, domain: "Missiles & Air Defense", mechanism: "Solid-Fuel Rocket", layout: "Mobile Surface-to-Air", role: "Medium-Range Air Defense", codebreaker: [{part:"Akash", meaning:"Sky (Sanskrit)"}, {part:"NG", meaning:"New Generation (Ramjet sustainer removed)"}], specs: {"Max Speed":"Mach 2.5", "Max Range":"25 - 30 km", "Ceiling":"18 km", "Targets":"Fighters, Cruise Missiles, PGMs", "Crew":3}, summary: "A lightweight, highly mobile air defense system designed for rapid deployment, featuring an advanced AESA radar and a highly maneuverable missile with a two-pulse solid motor.", lineage: ["Predecessor: Akash-1S", "Variants: Akash-Prime (Export)"] },
+    { id: "avangard", name: "Avangard", nickname: "Yu-71", country: "Russia", manufacturer: "NPO Mashinostroyeniya", year: 2019, domain: "Missiles & Air Defense", mechanism: "Hypersonic Glide", layout: "Hypersonic Glide Vehicle (HGV)", role: "Strategic Hypersonic Weapon", codebreaker: [{part:"Avangard", meaning:"Vanguard (Russian)"}, {part:"Yu-71", meaning:"Early project designation"}], specs: {"Max Speed":"Mach 20 - 27", "Max Range":"Intercontinental (6,000+ km)", "Ceiling":"100+ km (Sub-orbital)", "Warhead":"Nuclear or Conventional", "Crew":0}, summary: "A strategic hypersonic glide vehicle launched atop an ICBM, capable of maneuvering at hypersonic speeds in the upper atmosphere to evade all existing missile defense systems.", lineage: ["Predecessor: Project 4202", "Variants: None (Operational)"] }
+];
+
+/* =========================================
+   APP LOGIC
+   ========================================= */
+const domains = ["Small Arms", "Armor & Vehicles", "Artillery", "Combat Aircraft", "Helicopters", "Drones & UAVs", "Naval Ships", "Submarines", "Missiles & Air Defense"];
+
+const mechanisms = {
+    "Small Arms": ["All", "Long-Stroke Gas Piston", "Short-Stroke Gas Piston", "Direct Impingement", "Short-Recoil Operated", "Bolt-Action"],
+    "Armor & Vehicles": ["All", "Smoothbore + Autoloader", "Smoothbore + Manual Load", "Rifled Main Gun", "Autocannon / IFV"],
+    "Artillery": ["All", "Self-Propelled Howitzer", "Towed Howitzer", "Multiple Launch Rocket System (MLRS)"],
+    "Combat Aircraft": ["All", "Afterburning Turbofan (Twin-Engine)", "Afterburning Turbofan (Single-Engine)", "Turboprop"],
+    "Helicopters": ["All", "Twin-Turboshaft (Conventional)", "Coaxial Rotor Turboshaft"],
+    "Drones & UAVs": ["All", "Turboprop MALE/HALE", "Piston/Electric Loitering Munition", "Turbofan Stealth UCAV"],
+    "Naval Ships": ["All", "Nuclear Propulsion", "Gas Turbine (COGAG/CODAG)", "Diesel-Electric / CODAD"],
+    "Submarines": ["All", "Nuclear-Powered (SSBN/SSN)", "Diesel-Electric + AIP (SSK)"],
+    "Missiles & Air Defense": ["All", "Solid-Fuel Rocket", "Ramjet / Scramjet", "Turbojet / Turbofan Cruise", "Hypersonic Glide"]
+};
+
+let state = {
+    domain: "Small Arms",
+    mechanism: "All",
+    country: "All",
+    search: "",
+    compareList: []
+};
+
+// Initialize
+document.addEventListener('DOMContentLoaded', () => {
+    renderTabs();
+    renderSubFilters();
+    renderGrid();
+    
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+        state.search = e.target.value.toLowerCase();
+        renderGrid();
+    });
+});
+
+function renderTabs() {
+    const container = document.getElementById('domainTabs');
+    container.innerHTML = domains.map(d => `
+        <button class="domain-tab ${state.domain === d ? 'active' : ''}" onclick="setDomain('${d}')">
+            ${d}
+        </button>
+    `).join('');
+}
+
+function setDomain(d) {
+    state.domain = d;
+    state.mechanism = "All";
+    state.country = "All";
+    renderTabs();
+    renderSubFilters();
+    renderGrid();
+}
+
+function renderSubFilters() {
+    const container = document.getElementById('subFilters');
+    const mechs = mechanisms[state.domain] || ["All"];
+    
+    // Get unique countries for current domain
+    const countries = ["All", ...new Set(database.filter(w => w.domain === state.domain).map(w => w.country))].sort();
+
+    let html = mechs.map(m => `
+        <button class="filter-chip ${state.mechanism === m ? 'active' : ''}" onclick="setMechanism('${m}')">
+            ${m}
+        </button>
+    `).join('');
+
+    html += `
+        <select class="country-select" onchange="setCountry(this.value)">
+            ${countries.map(c => `<option value="${c}" ${state.country === c ? 'selected' : ''}>${c === 'All' ? 'All Countries' : c}</option>`).join('')}
+        </select>
+    `;
+
+    container.innerHTML = html;
+}
+
+function setMechanism(m) {
+    state.mechanism = m;
+    renderSubFilters();
+    renderGrid();
+}
+
+function setCountry(c) {
+    state.country = c;
+    renderGrid();
+}
+
+function getFilteredData() {
+    return database.filter(w => {
+        const matchDomain = w.domain === state.domain;
+        const matchMech = state.mechanism === "All" || w.mechanism === state.mechanism;
+        const matchCountry = state.country === "All" || w.country === state.country;
+        const matchSearch = state.search === "" || 
+            w.name.toLowerCase().includes(state.search) ||
+            w.nickname.toLowerCase().includes(state.search) ||
+            w.country.toLowerCase().includes(state.search) ||
+            w.specs["Caliber"]?.toLowerCase().includes(state.search) ||
+            w.specs["Main Gun"]?.toLowerCase().includes(state.search) ||
+            w.codebreaker.some(c => c.meaning.toLowerCase().includes(state.search));
+            
+        return matchDomain && matchMech && matchCountry && matchSearch;
+    });
+}
+
+function renderGrid() {
+    const container = document.getElementById('weaponGrid');
+    const data = getFilteredData();
+    
+    if (data.length === 0) {
+        container.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-secondary);">No systems match your telemetry filters.</div>`;
+        return;
+    }
+
+    container.innerHTML = data.map(w => {
+        const isChecked = state.compareList.includes(w.id) ? 'checked' : '';
+        // Generate a reliable placeholder image using Wikimedia or a styled fallback
+        const imgUrl = `https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/No_image_available.svg/400px-No_image_available.svg.png`; // Fallback logic handled via onerror
+        
+        return `
+        <div class="weapon-card" onclick="openModal('${w.id}')">
+            <input type="checkbox" class="compare-checkbox" ${isChecked} onclick="event.stopPropagation(); toggleCompare('${w.id}')" title="Add to Compare">
+            <div class="card-image">
+                <img src="https://source.unsplash.com/400x200/?military,${w.domain.split(' ')[0]}" 
+                     alt="${w.name}" 
+                     onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\\'font-size:3rem; color:var(--border-color)\\'>⚔️</div>'">
+                <div class="card-category-icon">${getDomainIcon(w.domain)}</div>
+            </div>
+            <div class="card-body">
+                <div class="card-header">
+                    <div class="card-title">${w.name}</div>
+                </div>
+                <div class="card-nickname">"${w.nickname}"</div>
+                <div class="card-meta">
+                    <span class="badge badge-domain">${w.domain}</span>
+                    <span class="badge badge-country">${w.country}</span>
+                    <span class="badge badge-mech">${w.mechanism}</span>
+                </div>
+                <div class="card-summary">${w.summary}</div>
+            </div>
+        </div>
+        `;
+    }).join('');
+}
+
+function getDomainIcon(domain) {
+    const icons = {
+        "Small Arms": "🔫", "Armor & Vehicles": "🛡️", "Artillery": "💥",
+        "Combat Aircraft": "✈️", "Helicopters": "🚁", "Drones & UAVs": "🛸",
+        "Naval Ships": "🚢", "Submarines": "🤿", "Missiles & Air Defense": "🚀"
+    };
+    return icons[domain] || "⚙️";
+}
+
+/* =========================================
+   MODAL LOGIC
+   ========================================= */
+function openModal(id) {
+    const w = database.find(x => x.id === id);
+    if (!w) return;
+
+    const codebreakerHtml = w.codebreaker.map(c => `
+        <div class="code-item">
+            <span class="code-part">${c.part}</span>
+            <span class="code-meaning">${c.meaning}</span>
+        </div>
+    `).join('');
+
+    const specsHtml = Object.entries(w.specs).map(([key, val]) => `
+        <div class="spec-item">
+            <div class="spec-label">${key}</div>
+            <div class="spec-value">${val}</div>
+        </div>
+    `).join('');
+
+    const lineageHtml = w.lineage.map(l => `<span class="lineage-tag">${l}</span>`).join('');
+
+    document.getElementById('modalInner').innerHTML = `
+        <div class="modal-header">
+            <div class="modal-title">${w.name}</div>
+            <div class="modal-subtitle">"${w.nickname}" | ${w.country} | ${w.manufacturer} | In Service: ${w.year}</div>
+            <div class="card-meta" style="margin-top: 15px;">
+                <span class="badge badge-domain">${w.role}</span>
+                <span class="badge badge-mech">${w.layout}</span>
+                <span class="badge badge-mech">${w.mechanism}</span>
+            </div>
+            <div class="codebreaker-box">
+                <div class="codebreaker-title">Designation Codebreaker</div>
+                <div class="codebreaker-items">${codebreakerHtml}</div>
+            </div>
+        </div>
+        <div class="modal-body">
+            <div class="modal-section-title">Core Telemetry</div>
+            <div class="specs-grid">${specsHtml}</div>
+            
+            <div class="modal-section-title">Operational Summary</div>
+            <div class="modal-summary">${w.summary}</div>
+            
+            <div class="modal-section-title">Lineage & Variants</div>
+            <div class="lineage-tags">${lineageHtml}</div>
+        </div>
+    `;
+
+    document.getElementById('detailModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+    if (!e || e.target.id === 'detailModal' || e.target.classList.contains('modal-close')) {
+        document.getElementById('detailModal').classList.remove('active');
+        document.body.style.overflow = '';
+    }
+}
+
+/* =========================================
+   COMPARE LOGIC
+   ========================================= */
+function toggleCompare(id) {
+    if (state.compareList.includes(id)) {
+        state.compareList = state.compareList.filter(x => x !== id);
+    } else {
+        if (state.compareList.length >= 2) {
+            alert("Telemetry comparison limited to 2 systems maximum. Remove one to add another.");
+            // Uncheck the box visually
+            renderGrid(); 
+            return;
+        }
+        state.compareList.push(id);
+    }
+    updateCompareUI();
+    renderGrid(); // Re-render to update checkboxes
+}
+
+function updateCompareUI() {
+    document.getElementById('compareCount').innerText = state.compareList.length;
+    const drawer = document.getElementById('compareDrawer');
+    
+    if (state.compareList.length > 0) {
+        drawer.classList.add('active');
+    } else {
+        drawer.classList.remove('active');
+    }
+
+    const slot1 = document.getElementById('slot1');
+    const slot2 = document.getElementById('slot2');
+
+    const w1 = database.find(x => x.id === state.compareList[0]);
+    const w2 = database.find(x => x.id === state.compareList[1]);
+
+    slot1.innerHTML = w1 ? renderCompareSlot(w1, 0) : '<div style="color: var(--text-secondary); margin-top: 40px;">Select Item 1</div>';
+    slot2.innerHTML = w2 ? renderCompareSlot(w2, 1) : '<div style="color: var(--text-secondary); margin-top: 40px;">Select Item 2</div>';
+}
+
+function renderCompareSlot(w, index) {
+    const specsHtml = Object.entries(w.specs).map(([key, val]) => `
+        <div class="compare-spec-row">
+            <span class="compare-spec-label">${key}</span>
+            <span class="compare-spec-val">${val}</span>
+        </div>
+    `).join('');
+
+    return `
+        <button class="compare-remove" onclick="toggleCompare('${w.id}')">&times;</button>
+        <div style="font-family: var(--font-mono); font-weight: bold; color: var(--accent-cyan); margin-bottom: 10px; font-size: 1.1rem;">${w.name}</div>
+        <div style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 15px;">${w.country} | ${w.mechanism}</div>
+        ${specsHtml}
+    `;
+}
+
+function toggleCompareDrawer() {
+    document.getElementById('compareDrawer').classList.toggle('active');
+}
+
+function clearCompare() {
+    state.compareList = [];
+    updateCompareUI();
+    renderGrid();
+}
+</script>
+</body>
+</html>
